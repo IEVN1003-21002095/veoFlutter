@@ -1,0 +1,14 @@
+Flask==3.1.1
+flask-cors==6.0.1
+Flask-JWT-Extended==4.7.1
+PyJWT==2.10.1
+pyodbc==5.2.0
+pandas==2.2.3
+numpy==2.2.3
+bcrypt==4.3.0
+python-dotenv==1.1.1
+
+# Notes:
+# - Werkzeug, Jinja2, itsdangerous, MarkupSafe, etc. are provided as transitive
+#   dependencies of Flask and don't need to be listed explicitly here unless you
+#   want to pin exact versions.

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "name": "Veo Ecommerce - Backend",
+  "collections": [
+    {
+      "name": "Auth & Admin",
+      "requests": [
+        {
+          "name": "Auth - Login Admin",
+          "method": "POST",
+          "url": "http://127.0.0.1:5000/api/auth/login",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"admin@veo.local\",\n  \"password\": \"VeoAdmin!2025\"\n}"
+          },
+          "description": "Login as admin. Copy the returned access_token for subsequent requests."
+        },
+        {
+          "name": "Auth - Get Profile",
+          "method": "GET",
+          "url": "http://127.0.0.1:5000/api/auth/me",
+          "headers": [
+            { "key": "Authorization", "value": "Bearer {{ACCESS_TOKEN}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "description": "Requires Authorization header. Use token from login. Replace {{ACCESS_TOKEN}} or use Thunder Client Env."
+        },
+        {
+          "name": "Admin - Dashboard",
+          "method": "GET",
+          "url": "http://127.0.0.1:5000/api/admin/dashboard",
+          "headers": [
+            { "key": "Authorization", "value": "Bearer {{ACCESS_TOKEN}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "description": "Admin-only endpoint; returns high-level metrics."
+        },
+        {
+          "name": "Admin - List Usuarios",
+          "method": "GET",
+          "url": "http://127.0.0.1:5000/api/admin/usuarios",
+          "headers": [
+            { "key": "Authorization", "value": "Bearer {{ACCESS_TOKEN}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "description": "Admin-only: list users (pagination available with ?page=1&per_page=25)."
+        }
+      ]
+    }
+  ]
+}
